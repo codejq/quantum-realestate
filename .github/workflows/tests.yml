@@ -1,0 +1,23 @@
+# Unit and screen tests, including a live ZATCA developer-portal (sandbox)
+# onboarding that reports a rent invoice and its credit note. Needs internet.
+name: Tests
+
+on:
+  push:
+    paths: ['lib/**', 'test/**', 'assets/**', 'pubspec.yaml', '.github/workflows/tests.yml']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: sudo apt-get install -y libsqlite3-dev
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test --reporter expanded

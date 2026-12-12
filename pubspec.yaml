@@ -1,0 +1,46 @@
+name: quantum_aqar
+description: Quantum Aqar - offline real estate management (properties, leases, rent, ZATCA invoices).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  sqflite: ">=2.3.0"
+  # SQLite on Windows and Linux desktops.
+  sqflite_common_ffi: ">=2.3.0"
+  path: ">=1.9.0"
+  path_provider: ">=2.1.0"
+  pdf: ">=3.11.0"
+  printing: ">=5.13.0"
+  share_plus: ">=11.0.0"
+  file_picker: ">=8.0.0"
+  flutter_secure_storage: ">=9.2.0"
+  http: ">=1.2.0"
+  crypto: ">=3.0.3"
+  pointycastle: ">=3.9.1"
+  wakelock_plus: ">=1.2.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/Cairo.ttf
+    - assets/fonts/Mothanna.ttf
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo.ttf
+    - family: Mothanna
+      fonts:
+        - asset: assets/fonts/Mothanna.ttf
