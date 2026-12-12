@@ -52,7 +52,7 @@ something, copy its approach.
   colours from the app header gradient `1F4E5F → 14707A → 1B8A5A`.
 - `assets/fonts/`: Mothanna for Arabic (merged with Cairo's Latin glyphs by
   `tool/build_font.py`), Cairo for English.
-- `docs/`: GitHub Pages website (`index.html`, `privacy.html`), `PLAN.md`, screenshots
+- `docs/`: GitHub Pages website https://codejq.github.io/quantum-realestate/ (`index.html`, `privacy.html`), `PLAN.md`, screenshots
   (`screenshots/` desktop, `screenshots/mobile/` phone, `small/` JPG copies for the site).
 
 ## Conventions
@@ -90,6 +90,10 @@ python3 tool/build_font.py          # rebuild the merged Mothanna font
 - To release: bump `version:` in `pubspec.yaml`, push, then publish a release on GitHub
   with the tag `v<version>`. Windows apps update themselves from it; Android and iOS go
   through the stores.
+- Google Play: app `com.quantumbilling.aqar`, listed as **Quantum Real Estate** (Arabic
+  كوانتم عقار). A `v*` tag (or a manual Build run with `publish`) uploads the AAB to the
+  production track (`GOOGLE_PLAY_JSON_KEY` secret); release notes are in
+  `distribution/whatsnew/`. The upload key is kept outside the repo.
 - Android is signed with the upload key when the `ANDROID_KEYSTORE_*` secrets exist,
   otherwise with debug keys. CI adds the `INTERNET` permission to the release manifest.
 - No iOS build yet (needs a Mac runner and an Apple developer account).
@@ -98,4 +102,3 @@ python3 tool/build_font.py          # rebuild the merged Mothanna font
 
 - Confirm the Mothanna font may be published in this public repo.
 - B2B standard tax invoices, Hijri dates.
-- Turn on GitHub Pages (Settings > Pages > main, `/docs`) for the website.
