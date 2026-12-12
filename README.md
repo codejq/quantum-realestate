@@ -4,6 +4,8 @@ An offline real estate office app in Arabic and English, for Android and Windows
 Everything is kept in one SQLite file on the device; only ZATCA reporting needs the
 internet.
 
+Website: https://codejq.github.io/quantum-realestate/
+
 ## Download
 
 - **Android:** [quantum-realestate.apk](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.apk)
@@ -11,6 +13,8 @@ internet.
 - **Google Play bundle:** [quantum-realestate.aab](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.aab)
 
 All versions are on the [releases page](https://github.com/codejq/quantum-realestate/releases).
+The Windows app checks this page when it starts (and from Settings > About) and offers
+to update itself. Android and iOS will be updated through their stores.
 Publishing a release with a new tag such as `v1.0.1` (or pushing the tag) builds the files and attaches them to it.
 
 ![Home](docs/screenshots/ar-01-home.png)
@@ -33,6 +37,9 @@ Publishing a release with a new tag such as `v1.0.1` (or pushing the tag) builds
 - Web access like the POS: turn it on in Settings, then open the address on a computer
   on the same Wi-Fi and sign in with the PIN shown in the app.
 - Backup and restore.
+- About in Settings, with a link to [Quantum Billing](https://www.quantum-billing.com/en),
+  the bigger system from the same team, for offices that need branches, accounting or
+  more users.
 
 ## Screenshots
 
@@ -42,7 +49,9 @@ Publishing a release with a new tag such as `v1.0.1` (or pushing the tag) builds
 | ![Rent status](docs/screenshots/en-05-rent-status.png) | ![Tenant statement](docs/screenshots/en-07-report.png) |
 | ![Lease contract](docs/screenshots/print-ar-lease.png) | ![Tax invoice](docs/screenshots/print-en-invoice.png) |
 
-More in [docs/screenshots](docs/screenshots).
+| ![Phone home](docs/screenshots/mobile/en-01-home.png) | ![Phone rent status](docs/screenshots/mobile/ar-04-rent-status.png) |
+
+More in [docs/screenshots](docs/screenshots) and on the [website](https://codejq.github.io/quantum-realestate/).
 
 ## Build
 
@@ -52,6 +61,7 @@ Flutter stable. The platform folders are generated, as in the CI workflow:
 flutter create --org com.quantumbilling --project-name quantum_aqar --platforms android,windows .
 rm -f test/widget_test.dart
 flutter pub get
+dart run flutter_launcher_icons
 flutter run
 ```
 

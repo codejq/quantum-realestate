@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'about.dart';
 import 'app_state.dart';
 import 'db.dart';
 import 'screens/home.dart';
@@ -22,6 +23,8 @@ Future<void> main() async {
   }
   await app.load();
   runApp(const AqarApp());
+  // Windows looks for a newer release on GitHub; phones update from their stores.
+  startupUpdateCheck();
 }
 
 const brand = Color(0xFF14707A);
@@ -62,6 +65,7 @@ class AqarApp extends StatelessWidget {
       listenable: app,
       builder: (context, _) => MaterialApp(
         title: tr('app'),
+        navigatorKey: navKey,
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),

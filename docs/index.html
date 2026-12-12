@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Real Estate: offline real estate office app in Arabic and English</title>
+<meta name="description" content="Quantum Real Estate (Quantum Aqar) runs a real estate office offline on Windows and Android: properties, units, owners, tenants, leases with payment schedules, rent collection, owner payouts, maintenance, A4 printouts, reports and ZATCA e-invoicing, in Arabic and English.">
+<meta property="og:title" content="Quantum Real Estate: offline real estate office app">
+<meta property="og:description" content="Leases, rent, owners and reports on Windows and Android, with no internet and no subscription. Arabic and English, ZATCA ready.">
+<meta property="og:image" content="https://codejq.github.io/quantum-realestate/screenshots/small/en-05-rent-status.jpg">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #14707A; --blue2: #1B8A5A; --ink: #14202e; --muted: #5d6b80; --bg: #f4f7fb; --line: #e1e7f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: linear-gradient(135deg, #1F4E5F, var(--blue) 45%, var(--blue2)); color: #fff; padding: 28px 0 70px; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+  .top img { width: 44px; height: 44px; border-radius: 12px; }
+  .top b { font-size: 20px; flex: 1; }
+  .top a { color: #fff; text-decoration: none; opacity: .9; margin-inline-start: 18px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  h1 { font-size: 46px; line-height: 1.15; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .92; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  section { padding: 64px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 760px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .feature i { display: block; width: 40px; height: 40px; border-radius: 11px; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { margin: 0; text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 18px 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  [dir=rtl] .steps li { padding: 18px 60px 18px 18px; }
+  [dir=rtl] .steps li::before { left: auto; right: 18px; }
+  .ar { direction: rtl; text-align: right; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  footer { background: #0f1b2b; color: #b8c4d6; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 36px; } .top a { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <img src="icon.png" alt="">
+      <b>Quantum Real Estate</b>
+      <a href="#features">Features</a><a href="#screens">Screens</a><a href="#web">Web access</a><a href="#ar">العربية</a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Run your real estate office, even offline</h1>
+        <p class="lead">Properties, units, owners, tenants and leases with their payment schedules. Collect rent, pay owners, print every paper on A4 and send tax invoices to ZATCA, in Arabic and English, on Windows and Android. Your data stays on your device.</p>
+        <div class="btns">
+          <a class="btn" href="https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate-windows.zip">Download for Windows</a>
+          <a class="btn ghost" href="https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.apk">Android APK</a>
+          <a class="btn ghost" href="https://github.com/codejq/quantum-realestate">Source code</a>
+        </div>
+      </div>
+      <a href="screenshots/en-05-rent-status.png"><img class="hero-shot" src="screenshots/small/en-05-rent-status.jpg" alt="Rent status"></a>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a real estate office needs</h2>
+    <p class="sub">All records stay in one file on your computer or phone. Nothing is sent anywhere unless you choose to: ZATCA reporting, a backup, or an update check on Windows.</p>
+    <div class="features">
+      <div class="feature"><i style="background:#1565C0"></i><h3>Properties and units</h3><p>Buildings, villas, shops and land with their units, deed details and owner. See at a glance what is rented and what is vacant.</p></div>
+      <div class="feature"><i style="background:#5E35B1"></i><h3>Owners and tenants</h3><p>Contact details, IDs and bank accounts, with a full statement for every owner and tenant.</p></div>
+      <div class="feature"><i style="background:#00897B"></i><h3>Lease contracts</h3><p>Rent, deposit, commission and VAT, with the payment schedule made for you. Renew or end a lease and print the contract on A4.</p></div>
+      <div class="feature"><i style="background:#C62828"></i><h3>Rent status</h3><p>Overdue, due in the next 30 days and regular rents, with how many days each payment is late. Receive a payment in one tap.</p></div>
+      <div class="feature"><i style="background:#2E7D32"></i><h3>Receipts and vouchers</h3><p>Receipt and payment vouchers, owner payouts after the office commission and expenses, and cash custody for staff.</p></div>
+      <div class="feature"><i style="background:#546E7A"></i><h3>Maintenance</h3><p>Requests per unit with their cost, charged to the owner or the office.</p></div>
+      <div class="feature"><i style="background:#EF6C00"></i><h3>Ten reports</h3><p>Tenant and owner statements, income and expenses, net per property, overdue rents, occupancy, leases ending soon, VAT, custody and maintenance.</p></div>
+      <div class="feature"><i style="background:#6D4C41"></i><h3>A4 printouts</h3><p>Every paper and report uses the same A4 template with your logo, office details and footer, in Arabic or English.</p></div>
+      <div class="feature"><i style="background:#1B8A5A"></i><h3>ZATCA e-invoicing</h3><p>Saudi Phase 1 QR codes, and Phase 2: tax invoices and credit notes signed on the device and reported to Fatoora.</p></div>
+      <div class="feature"><i style="background:#00838F"></i><h3>Web access</h3><p>Use the app from a computer's browser on the same Wi-Fi, protected by a PIN shown in the app.</p></div>
+      <div class="feature"><i style="background:#14707A"></i><h3>Arabic and English</h3><p>Full right-to-left Arabic with the Mothanna font, and English. Switch in Settings at any time.</p></div>
+      <div class="feature"><i style="background:#1F4E5F"></i><h3>Backups and updates</h3><p>Back up and restore with one file. The Windows app checks for new versions and updates itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2>On Windows</h2>
+    <p class="sub">A wide layout for the office desk. Choose English or Arabic.</p>
+    <div class="tabs" data-for="desk"><button data-l="en" class="on">English</button><button data-l="ar">العربية</button></div>
+    <div class="gallery" id="desk"></div>
+  </div>
+</section>
+
+<section id="phone">
+  <div class="wrap">
+    <h2>On the phone</h2>
+    <p class="sub">The same app on Android, laid out for one hand.</p>
+    <div class="tabs" data-for="mobile"><button data-l="en" class="on">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="prints" class="alt">
+  <div class="wrap">
+    <h2>Printed on A4</h2>
+    <p class="sub">Lease contracts, receipts and tax invoices share one template with your logo and office details.</p>
+    <div class="gallery" id="prints-gallery"></div>
+  </div>
+</section>
+
+<section id="web">
+  <div class="wrap">
+    <h2>Open it from another computer</h2>
+    <p class="sub">Turn on <b>Web access</b> in Settings and open the address it shows on any computer on the same Wi-Fi. The data stays on the device running the app.</p>
+    <ol class="steps">
+      <li>In the app, open <b>Settings</b>, then <b>Web access</b>, and turn it on.</li>
+      <li>On the other computer, type the address shown, for example <code>http://192.168.1.5:8080</code>.</li>
+      <li>Enter the 6-digit PIN from the app. A new PIN is made every time.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="ar" class="alt ar" dir="rtl">
+  <div class="wrap">
+    <h2>كوانتم عقار</h2>
+    <p class="sub">برنامج لإدارة مكاتب العقار يعمل بدون إنترنت على ويندوز وأندرويد: العقارات والوحدات والملاك والمستأجرون وعقود الإيجار مع جداول الدفعات، وتحصيل الإيجارات وسندات القبض والصرف ومدفوعات الملاك وطلبات الصيانة والعهد النقدية، وعشرة تقارير، وطباعة كل الأوراق على A4، مع الفوترة الإلكترونية لهيئة الزكاة والضريبة والجمارك (المرحلة الأولى والثانية).</p>
+    <div class="btns">
+      <a class="btn" style="background:var(--blue);color:#fff" href="https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate-windows.zip">تنزيل نسخة ويندوز</a>
+      <a class="btn" style="border:1px solid var(--line)" href="https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.apk">تطبيق أندرويد</a>
+    </div>
+    <div style="height:28px"></div>
+    <ol class="steps">
+      <li>شغّل <b>الوصول عبر المتصفح</b> من الإعدادات في التطبيق.</li>
+      <li>افتح العنوان الظاهر في التطبيق من متصفح الكمبيوتر على نفس شبكة الواي فاي.</li>
+      <li>أدخل الرمز السري المكوّن من 6 أرقام، واستخدم التطبيق من الكمبيوتر.</li>
+    </ol>
+    <p class="note">تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>، من نفس الفريق.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Quantum Real Estate (Quantum Aqar), by Quantum Billing, LLC.<br>Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a> · <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>.</div>
+    <div><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/codejq/quantum-realestate">Source code</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+
+<script>
+// Screenshot lists: [file, caption]. Small copies show here; each links to the full-size image.
+const desk = {
+  en: [['01-home', 'Home'], ['05-rent-status', 'Rent status'], ['03-leases', 'Lease contracts'], ['04-lease', 'Lease and payment schedule'],
+       ['02-property-units', 'Property and units'], ['07-report', 'Owner statement report'], ['08-settings', 'Settings'], ['09-about', 'About']],
+  ar: [['01-home', 'الرئيسية'], ['05-rent-status', 'حالة الإيجارات'], ['04-leases', 'عقود الإيجار'], ['09-lease', 'العقد وجدول الدفعات'],
+       ['02-properties', 'العقارات'], ['03-property-units', 'العقار ووحداته'], ['06-receipts', 'سندات القبض'], ['07-reports', 'التقارير'],
+       ['08-settings', 'الإعدادات'], ['10-web-access', 'الوصول عبر المتصفح'], ['11-about', 'حول التطبيق']],
+};
+const mobile = {
+  en: [['01-home', 'Home'], ['05-rent-status', 'Rent status'], ['03-leases', 'Lease contracts'], ['04-lease', 'Lease'],
+       ['02-property', 'Property and units'], ['06-reports', 'Reports'], ['07-about', 'About']],
+  ar: [['01-home', 'الرئيسية'], ['04-rent-status', 'حالة الإيجارات'], ['03-leases', 'عقود الإيجار'], ['06-lease', 'العقد'],
+       ['02-properties', 'العقارات'], ['05-reports', 'التقارير'], ['07-about', 'حول التطبيق']],
+};
+const prints = [['print-en-lease', 'Lease contract'], ['print-ar-lease', 'عقد إيجار'], ['print-en-receipt', 'Receipt voucher'],
+  ['print-ar-receipt', 'سند قبض'], ['print-en-invoice', 'Tax invoice'], ['print-ar-invoice', 'فاتورة ضريبية']];
+const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.assign(e, attrs); e.append(...kids); return e; };
+const shot = (dir, f, c, phone) => el('figure', {},
+  el('a', { href: dir + f + '.png' }, el('img', { src: dir + 'small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+const show = {
+  desk: l => document.getElementById('desk').replaceChildren(...desk[l].map(([f, c]) => shot('screenshots/', l + '-' + f, c))),
+  mobile: l => document.getElementById('mobile').replaceChildren(...mobile[l].map(([f, c]) => shot('screenshots/mobile/', l + '-' + f, c))),
+};
+document.querySelectorAll('.tabs').forEach(t => t.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  t.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  show[t.dataset.for](b.dataset.l);
+}));
+show.desk('en'); show.mobile('en');
+document.getElementById('prints-gallery').append(...prints.map(([f, c]) => shot('screenshots/', f, c)));
+</script>
+</body>
+</html>

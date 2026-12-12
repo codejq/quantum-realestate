@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../about.dart';
 import '../app_state.dart';
 import '../db.dart';
 import '../print/a4.dart';
@@ -29,26 +30,45 @@ class ReportsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: BlueBar(title: Text(tr('reports'))),
-        body: GridView.count(
-          padding: const EdgeInsets.all(12),
-          crossAxisCount: MediaQuery.sizeOf(context).width > 600 ? 5 : 3,
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          children: [
-            for (final r in Reports.values)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ReportScreen(r))),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    IconBadge(_icons[r]!.$1, _icons[r]!.$2, size: 48),
-                    const SizedBox(height: 8),
-                    Text(tr(r.key), textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ]),
+        body: ListView(padding: const EdgeInsets.all(12), children: [
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: MediaQuery.sizeOf(context).width > 600 ? 5 : 3,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            children: [
+              for (final r in Reports.values)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ReportScreen(r))),
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      IconBadge(_icons[r]!.$1, _icons[r]!.$2, size: 48),
+                      const SizedBox(height: 8),
+                      Text(tr(r.key),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                    ]),
+                  ),
                 ),
+            ],
+          ),
+          // The bigger system from the same team, for offices that outgrow these reports.
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            child: InkWell(
+              onTap: openBilling,
+              child: Text(
+                tr('more_reports'),
+                textAlign: TextAlign.center,
+                style:
+                    TextStyle(fontSize: 12, color: Theme.of(context).hintColor, decoration: TextDecoration.underline),
               ),
-          ],
-        ),
+            ),
+          ),
+        ]),
       );
 }
 
@@ -101,7 +121,8 @@ class _ReportScreenState extends State<ReportScreen> {
     final d = _data;
     if (d == null) return;
     final title = d.subtitle == null || d.subtitle!.isEmpty ? d.title : '${d.title}: ${d.subtitle}';
-    PdfScreen.open(context, title, () => reportPdf(title, period: k.needsPeriod ? _periodText : null, tables: d.tables, totals: d.totals),
+    PdfScreen.open(context, title,
+        () => reportPdf(title, period: k.needsPeriod ? _periodText : null, tables: d.tables, totals: d.totals),
         fileName: k.key);
   }
 
@@ -114,10 +135,12 @@ class _ReportScreenState extends State<ReportScreen> {
       ]),
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
         if (k.needsPeriod)
-          PeriodBar(value: _period, onChanged: (p) {
-            setState(() => _period = p);
-            _load();
-          }),
+          PeriodBar(
+              value: _period,
+              onChanged: (p) {
+                setState(() => _period = p);
+                _load();
+              }),
         if (k.party != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -171,8 +194,10 @@ class _ReportScreenState extends State<ReportScreen> {
           child: Column(children: [
             row(t.headers, style: const TextStyle(fontWeight: FontWeight.bold), color: cs.primaryContainer),
             if (t.rows.isEmpty) Padding(padding: const EdgeInsets.all(12), child: Text(tr('no_data'))),
-            for (final (i, r) in t.rows.indexed) row(r, color: i.isOdd ? cs.surfaceContainerHighest.withValues(alpha: 0.4) : null),
-            if (t.total != null) row(t.total!, style: const TextStyle(fontWeight: FontWeight.bold), color: cs.secondaryContainer),
+            for (final (i, r) in t.rows.indexed)
+              row(r, color: i.isOdd ? cs.surfaceContainerHighest.withValues(alpha: 0.4) : null),
+            if (t.total != null)
+              row(t.total!, style: const TextStyle(fontWeight: FontWeight.bold), color: cs.secondaryContainer),
           ]),
         ),
       ),

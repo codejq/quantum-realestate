@@ -7,9 +7,11 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../about.dart';
 import '../app_state.dart';
 import '../db.dart';
 import '../strings.dart';
+import '../updater.dart';
 import '../widgets.dart';
 import 'home.dart';
 import '../web/server.dart';
@@ -197,6 +199,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: Text(tr('restore')),
               onTap: _restore),
         ]),
+        Section(title: tr('about'), icon: Icons.info_outline_rounded, children: [
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline_rounded),
+            title: FutureBuilder<String>(
+              future: appVersion(),
+              builder: (_, v) => Text('${tr('app')} ${v.data ?? ''}'.trim()),
+            ),
+            subtitle: Text(tr('about_offline')),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => showAbout(context),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.open_in_new_rounded),
+            title: Text(tr('more_need')),
+            subtitle: Text(tr('more_from_us')),
+            onTap: openBilling,
+          ),
+          if (Updater.supported)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.system_update_rounded),
+              title: Text(tr('check_updates')),
+              onTap: () => checkForUpdates(context),
+            ),
+        ]),
+        const SizedBox(height: 24),
       ]),
     );
   }
