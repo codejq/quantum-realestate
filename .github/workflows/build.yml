@@ -12,6 +12,9 @@ on:
     paths-ignore: ['**.md', 'docs/**', 'LICENSE']
   pull_request:
   workflow_dispatch:
+  # Publishing a release on GitHub (with a new v* tag) also builds and attaches the files.
+  release:
+    types: [published]
 
 jobs:
   android:
@@ -97,7 +100,7 @@ jobs:
           name: quantum-realestate-windows-${{ github.run_number }}
           path: dist/
 
-  # A pushed tag such as v1.0.0 publishes a GitHub release with the APK, the
+  # A pushed tag such as v1.0.0, or a release published on GitHub, gives a release with the APK, the
   # app bundle and the zipped Windows app. The file names stay the same from
   # release to release, so releases/latest/download/<file> always works.
   release:
@@ -131,6 +134,10 @@ jobs:
           } > notes.md
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber -R "$GITHUB_REPOSITORY"
+            # A release made by hand with no description gets the notes above.
+            if [ -z "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body -q .body)" ]; then
+              gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file notes.md
+            fi
           else
             gh release create "$TAG" dist/* -R "$GITHUB_REPOSITORY" --title "Quantum Real Estate $TAG" --notes-file notes.md
           fi

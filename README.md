@@ -11,7 +11,7 @@ internet.
 - **Google Play bundle:** [quantum-realestate.aab](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.aab)
 
 All versions are on the [releases page](https://github.com/codejq/quantum-realestate/releases).
-Pushing a tag such as `v1.0.1` builds and publishes a new release.
+Publishing a release with a new tag such as `v1.0.1` (or pushing the tag) builds the files and attaches them to it.
 
 ![Home](docs/screenshots/ar-01-home.png)
 
