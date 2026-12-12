@@ -10,6 +10,7 @@ import 'app_state.dart';
 import 'db.dart';
 import 'screens/home.dart';
 import 'strings.dart';
+import 'windows_data.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +20,12 @@ Future<void> main() async {
     databaseFactory = databaseFactoryFfi;
     // Lets a desktop install use a chosen database file, e.g. on a shared drive.
     final path = Platform.environment['AQAR_DB'];
-    if (path != null && path.isNotEmpty) Db.overridePath = path;
+    if (path != null && path.isNotEmpty) {
+      Db.overridePath = path;
+    } else if (Platform.isWindows) {
+      // %APPDATA%\QuantumRealEstate, which installs and updates never touch.
+      Db.overridePath = WindowsData.prepare(WindowsData.dir(Platform.environment), WindowsData.oldDirs());
+    }
   }
   await app.load();
   runApp(const AqarApp());

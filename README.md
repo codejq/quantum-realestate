@@ -9,12 +9,18 @@ Website: https://codejq.github.io/quantum-realestate/
 ## Download
 
 - **Android:** [quantum-realestate.apk](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.apk)
-- **Windows:** [quantum-realestate-windows.zip](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate-windows.zip) (unzip and run `quantum_aqar.exe`)
+- **Windows installer:** [quantum-realestate-setup.exe](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate-setup.exe).
+  Run it again with a newer version to update: it replaces the program files only.
+- **Windows, no install:** [quantum-realestate-windows.zip](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate-windows.zip) (unzip and run `quantum_aqar.exe`)
+
+On Windows the data is kept in `%APPDATA%\QuantumRealEstate`, outside the program folder.
+Installing, updating and uninstalling never change it; the uninstaller only deletes it
+if you say yes when it asks.
 - **Google Play bundle:** [quantum-realestate.aab](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.aab)
 
 All versions are on the [releases page](https://github.com/codejq/quantum-realestate/releases).
 The Windows app checks this page when it starts (and from Settings > About) and offers
-to update itself. Android and iOS will be updated through their stores.
+to update itself, with the installer if it was installed, or the zip if it was unzipped. Android and iOS will be updated through their stores.
 Publishing a release with a new tag such as `v1.0.1` (or pushing the tag) builds the files and attaches them to it.
 
 ![Home](docs/screenshots/ar-01-home.png)

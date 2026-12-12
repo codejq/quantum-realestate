@@ -23,9 +23,14 @@ something, copy its approach.
 
 - `lib/main.dart`: start-up, theme (brand `0xFF14707A`), `navigatorKey`, Windows update check.
 - `lib/db.dart`: schema and queries. One file `quantum_aqar.db`; `AQAR_DB` overrides
-  its path on desktop. On Windows the default path is relative to the working folder
-  (`.dart_tool/sqflite_common_ffi/databases`), so the updater reopens the app in the
-  same folder.
+  its path on desktop.
+- `lib/windows_data.dart`: on Windows the database is in `%APPDATA%\QuantumRealEstate`.
+  Early builds kept it under the working folder (`.dart_tool\sqflite_common_ffi\databases`);
+  it is copied from there once, never over an existing file.
+- `installer/quantum-realestate.iss`: Inno Setup, per-user install (no admin) to
+  `%LOCALAPPDATA%\Programs\Quantum Real Estate`. Fixed AppId (never change it). Never
+  ships, replaces or deletes the data folder; uninstall asks before deleting it and a
+  silent uninstall keeps it. `/RELAUNCH` reopens the app after a silent update.
 - `lib/app_state.dart`: settings, language, money and date formats, `tr()` / `trf()`.
 - `lib/strings.dart`: every UI text as `'key': ['English', 'Arabic']`.
   `test/strings_test.dart` fails when a key used in code is missing or has no Arabic.
@@ -41,7 +46,8 @@ something, copy its approach.
   `qa_session`, header `X-QA`), like the POS.
 - `lib/about.dart`: About dialog, Quantum Billing link (`billingUrl`, same URLs as the
   POS), update dialogs.
-- `lib/updater.dart`: Windows updates from GitHub `releases/latest`.
+- `lib/updater.dart`: Windows updates from GitHub `releases/latest`: an installed copy
+  (has `unins000.exe`) runs the new setup silently, an unzipped copy gets the zip.
 - `assets/icon/`: app icon (`icon.png`, adaptive `icon_bg.png` / `icon_fg.png`),
   colours from the app header gradient `1F4E5F → 14707A → 1B8A5A`.
 - `assets/fonts/`: Mothanna for Arabic (merged with Cairo's Latin glyphs by
@@ -74,10 +80,12 @@ python3 tool/build_font.py          # rebuild the merged Mothanna font
 ## CI and releases
 
 - `.github/workflows/tests.yml`: analyze and tests, including the live ZATCA sandbox.
-- `.github/workflows/build.yml`: Android APK + AAB and the zipped Windows app as
-  artifacts on every push to main. A `v*` tag or a release published on GitHub also
+- `.github/workflows/build.yml`: Android APK + AAB, the zipped Windows app and the
+  installer as artifacts on every push to main. The Windows job also installs a 0.9.0
+  build, lets the app make its database, upgrades and uninstalls, and fails if the
+  data changed. A `v*` tag or a release published on GitHub also
   attaches `quantum-realestate.apk`, `quantum-realestate.aab` and
-  `quantum-realestate-windows.zip` to the release, so
+  `quantum-realestate-windows.zip` and `quantum-realestate-setup.exe` to the release, so
   `releases/latest/download/<file>` links stay the same.
 - To release: bump `version:` in `pubspec.yaml`, push, then publish a release on GitHub
   with the tag `v<version>`. Windows apps update themselves from it; Android and iOS go
@@ -90,6 +98,4 @@ python3 tool/build_font.py          # rebuild the merged Mothanna font
 
 - Confirm the Mothanna font may be published in this public repo.
 - B2B standard tax invoices, Hijri dates.
-- Windows data lives under the working folder; moving it to the user's app-data
-  folder (with a one-time copy) would be safer.
 - Turn on GitHub Pages (Settings > Pages > main, `/docs`) for the website.

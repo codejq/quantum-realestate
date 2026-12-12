@@ -102,6 +102,58 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/quantum-realestate-windows.zip
+      # Inno Setup installer with the app icon. See installer/quantum-realestate.iss.
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          $v = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([0-9.]+)').Matches[0].Groups[1].Value
+          & $iscc /Q "/DAppVersion=$v" installer\quantum-realestate.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          # An older version, for the upgrade test below.
+          & $iscc /Q /DAppVersion=0.9.0 "/O$env:RUNNER_TEMP" /Fold-setup installer\quantum-realestate.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          "APP_VERSION=$v" >> $env:GITHUB_ENV
+          Get-ChildItem dist
+      # Install an older version, let the app make its database, add a file of our
+      # own to the data folder, then install this version over it and uninstall:
+      # the data must be exactly as it was each time.
+      - name: Test that upgrading and uninstalling keep the data
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Quantum Real Estate'
+          $data = Join-Path $env:APPDATA 'QuantumRealEstate'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{94012559-1F3B-4777-8D45-D57997BCF5F3}_is1'
+          function Install($exe) { Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait }
+          function Snapshot { Get-ChildItem $data -File | ForEach-Object { "$($_.Name)=$((Get-FileHash $_.FullName).Hash)" } | Sort-Object }
+
+          Install "$env:RUNNER_TEMP\old-setup.exe"
+          if (-not (Test-Path "$app\quantum_aqar.exe")) { throw 'old version not installed' }
+          if ((Get-ItemProperty $key).DisplayVersion -ne '0.9.0') { throw 'old version not registered' }
+
+          # Start the installed app so it makes its own database in the data folder.
+          $p = Start-Process -FilePath "$app\quantum_aqar.exe" -WorkingDirectory $app -PassThru
+          for ($i = 0; $i -lt 30 -and -not (Test-Path "$data\quantum_aqar.db"); $i++) { Start-Sleep 2 }
+          Start-Sleep 5
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep 2
+          if (-not (Test-Path "$data\quantum_aqar.db")) { throw 'the app did not make its database in %APPDATA%\QuantumRealEstate' }
+          if (Test-Path "$app\.dart_tool") { throw 'the app wrote data into its program folder' }
+          'kept' | Set-Content "$data\marker.txt"
+          $before = Snapshot
+          $before
+
+          Install 'dist\quantum-realestate-setup.exe'
+          if ((Get-ItemProperty $key).DisplayVersion -ne $env:APP_VERSION) { throw 'upgrade did not register the new version' }
+          if (Compare-Object $before (Snapshot)) { throw 'upgrade changed the data' }
+          Write-Host "Upgrade 0.9.0 -> $env:APP_VERSION kept the data"
+
+          Start-Process -FilePath "$app\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path "$app\quantum_aqar.exe"); $i++) { Start-Sleep 2 }
+          if (Test-Path "$app\quantum_aqar.exe") { throw 'uninstall did not remove the app' }
+          if (Compare-Object $before (Snapshot)) { throw 'uninstall changed the data' }
+          Write-Host 'Uninstall kept the data'
       - uses: actions/upload-artifact@v4
         with:
           name: quantum-realestate-windows-${{ github.run_number }}
@@ -133,7 +185,8 @@ jobs:
             echo
             echo "- **Android:** quantum-realestate.apk (install on the phone or tablet)"
             echo "- **Google Play:** quantum-realestate.aab"
-            echo "- **Windows:** quantum-realestate-windows.zip (unzip and run quantum_aqar.exe)"
+            echo "- **Windows:** quantum-realestate-setup.exe (installs or updates; your data is kept)"
+            echo "- **Windows, no install:** quantum-realestate-windows.zip (unzip and run quantum_aqar.exe)"
             echo
             if [ "$SIGNED" != "true" ]; then
               echo "The Android files are signed with a debug key until the ANDROID_KEYSTORE secrets are added to the repository, so they are for testing and not for Google Play."
