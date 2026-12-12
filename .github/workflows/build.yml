@@ -69,6 +69,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
+      # flutter-action unpacks the Flutter zip with unzip, which Git Bash on the
+      # Windows runner no longer has.
+      - name: Install unzip
+        run: choco install unzip --no-progress -y
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
