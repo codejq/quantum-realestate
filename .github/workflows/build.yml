@@ -1,4 +1,5 @@
-# Builds the Android APK/AAB and the Windows app. No local Flutter install is
+# Builds the Android APK/AAB and the Windows app (the web access is built into both)
+# and keeps them as downloadable artifacts. No local Flutter install is
 # needed: `flutter create` fills in the standard platform files on the runner.
 # Android is signed with the upload key when the ANDROID_KEYSTORE_* secrets
 # exist, otherwise with debug keys (fine for testing, not for Google Play).
@@ -60,7 +61,7 @@ jobs:
         run: rm -f android/key.properties android/app/upload-keystore
       - uses: actions/upload-artifact@v4
         with:
-          name: quantum-aqar-android-${{ github.run_number }}
+          name: quantum-realestate-android-${{ github.run_number }}
           path: |
             build/app/outputs/flutter-apk/app-release.apk
             build/app/outputs/bundle/release/app-release.aab
@@ -85,5 +86,5 @@ jobs:
       - run: flutter build windows --release --build-number=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
-          name: quantum-aqar-windows-${{ github.run_number }}
+          name: quantum-realestate-windows-${{ github.run_number }}
           path: build/windows/x64/runner/Release/
