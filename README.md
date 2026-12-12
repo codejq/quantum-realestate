@@ -4,6 +4,15 @@ An offline real estate office app in Arabic and English, for Android and Windows
 Everything is kept in one SQLite file on the device; only ZATCA reporting needs the
 internet.
 
+## Download
+
+- **Android:** [quantum-realestate.apk](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.apk)
+- **Windows:** [quantum-realestate-windows.zip](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate-windows.zip) (unzip and run `quantum_aqar.exe`)
+- **Google Play bundle:** [quantum-realestate.aab](https://github.com/codejq/quantum-realestate/releases/latest/download/quantum-realestate.aab)
+
+All versions are on the [releases page](https://github.com/codejq/quantum-realestate/releases).
+Pushing a tag such as `v1.0.1` builds and publishes a new release.
+
 ![Home](docs/screenshots/ar-01-home.png)
 
 ## What it does

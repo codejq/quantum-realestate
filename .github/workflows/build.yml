@@ -59,12 +59,15 @@ jobs:
       - name: Clean up signing files
         if: always()
         run: rm -f android/key.properties android/app/upload-keystore
+      - name: Name the files for downloads
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/quantum-realestate.apk
+          cp build/app/outputs/bundle/release/app-release.aab dist/quantum-realestate.aab
       - uses: actions/upload-artifact@v4
         with:
           name: quantum-realestate-android-${{ github.run_number }}
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
+          path: dist/
 
   windows:
     runs-on: windows-latest
@@ -84,7 +87,50 @@ jobs:
         shell: bash
       - run: flutter pub get
       - run: flutter build windows --release --build-number=${{ github.run_number }}
+      - name: Zip the Windows app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/quantum-realestate-windows.zip
       - uses: actions/upload-artifact@v4
         with:
           name: quantum-realestate-windows-${{ github.run_number }}
-          path: build/windows/x64/runner/Release/
+          path: dist/
+
+  # A pushed tag such as v1.0.0 publishes a GitHub release with the APK, the
+  # app bundle and the zipped Windows app. The file names stay the same from
+  # release to release, so releases/latest/download/<file> always works.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          SIGNED: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          ls -l dist
+          {
+            echo "Quantum Real Estate $TAG: offline real estate office app in Arabic and English."
+            echo
+            echo "- **Android:** quantum-realestate.apk (install on the phone or tablet)"
+            echo "- **Google Play:** quantum-realestate.aab"
+            echo "- **Windows:** quantum-realestate-windows.zip (unzip and run quantum_aqar.exe)"
+            echo
+            if [ "$SIGNED" != "true" ]; then
+              echo "The Android files are signed with a debug key until the ANDROID_KEYSTORE secrets are added to the repository, so they are for testing and not for Google Play."
+            fi
+          } > notes.md
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" dist/* -R "$GITHUB_REPOSITORY" --title "Quantum Real Estate $TAG" --notes-file notes.md
+          fi
