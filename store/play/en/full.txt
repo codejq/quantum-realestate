@@ -1,0 +1,38 @@
+Quantum Real Estate (Quantum Aqar) runs a real estate office on your phone or tablet, with no internet needed. Everything you enter stays on your device.
+
+PROPERTIES AND UNITS
+• Buildings, villas, shops and land with their units, deed details and owner
+• See at a glance which units are rented and which are vacant
+
+OWNERS AND TENANTS
+• Contact details, ID numbers and bank accounts
+• A full account statement for every owner and tenant
+
+LEASE CONTRACTS
+• Rent, deposit, office commission and VAT
+• The payment schedule is made for you, with yearly increases
+• Renew or end a lease, and print the contract on A4
+
+RENT COLLECTION
+• Overdue rents, rents due in the next 30 days and regular rents, with the days each payment is late
+• Receive a payment in one tap and print the receipt voucher
+• Payment vouchers, owner payouts after commission and expenses, and cash custody for staff
+• Maintenance requests per unit, charged to the owner or the office
+
+TEN REPORTS
+Tenant and owner statements, income and expenses, net per property, overdue rents, occupancy, leases ending soon, VAT, custody and maintenance. Every paper and report uses one A4 template with your logo and office details.
+
+ZATCA E-INVOICING (SAUDI ARABIA)
+• Phase 1 QR codes on invoices
+• Phase 2: simplified tax invoices and credit notes signed on the device and reported to the Fatoora platform
+
+WEB ACCESS
+Turn on web access and use the app from a computer's browser on the same Wi-Fi, protected by a 6-digit PIN. Nothing goes over the internet.
+
+ARABIC AND ENGLISH
+Full right-to-left Arabic and English. Switch the language in Settings at any time.
+
+YOUR DATA STAYS WITH YOU
+No accounts, no ads, no tracking. Back up and restore your data with one file. Data leaves your device only when you choose: printing or sharing a paper, saving a backup, or sending invoices to ZATCA.
+
+Also available for Windows: https://codejq.github.io/quantum-realestate/

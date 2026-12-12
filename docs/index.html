@@ -91,6 +91,15 @@
   summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
   details p { margin: 0 0 14px; color: var(--muted); }
 
+  .qb { background: linear-gradient(135deg, #0f2a44, #1F4E5F 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #d5e6ef; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #cfe0ea; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: #F2B544; color: #1b2430; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
   footer { background: #0f1b2b; color: #b8c4d6; padding: 36px 0; font-size: 15px; }
   footer a { color: #fff; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
@@ -125,6 +134,7 @@
       <a href="#web" data-t="nav_web">Web access</a>
       <a href="#download" data-t="nav_download">Download</a>
       <a href="#faq" data-t="nav_faq">FAQ</a>
+      <a href="#quantum-billing" data-t="nav_qb">Quantum Billing</a>
     </div>
     <button class="lang" id="lang" lang="ar">العربية</button>
   </div>
@@ -218,9 +228,29 @@
   </div>
 </section>
 
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Growing beyond one office? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Real Estate is made for one office on one device. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit Quantum Billing</a>
+        <a class="btn ghost" href="https://aqary.quantum-billing.com/aqary" data-t="qb_demo">Try the real estate demo</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">Branches<small>Several offices in one system</small></li>
+      <li data-t="qb_2">Full accounting<small>Accounts, journals and financial statements</small></li>
+      <li data-t="qb_3">More users<small>Each employee with their own login and rights</small></li>
+      <li data-t="qb_4">More reports<small>For managers, accountants and owners</small></li>
+    </ul>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div data-t="foot1">Quantum Real Estate (Quantum Aqar), by Quantum Billing, LLC.</div>
+    <div><span data-t="foot1">Quantum Real Estate (Quantum Aqar), by Quantum Billing, LLC.</span><br><span data-t="foot2">Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.</span></div>
     <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="https://github.com/codejq/quantum-realestate" data-t="btn_src">Source code</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
   </div>
 </footer>
@@ -273,6 +303,19 @@ const T = {
   foot1: ['Quantum Real Estate (Quantum Aqar), by Quantum Billing, LLC.', 'كوانتم عقار (Quantum Real Estate)، من شركة Quantum Billing, LLC.'],
   foot_privacy: ['Privacy policy', 'سياسة الخصوصية'],
   lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+  nav_qb: ['Quantum Billing', 'كوانتم بيلنج'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Growing beyond one office? Try Quantum Billing', 'مكتبك يكبر؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Real Estate is made for one office on one device. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.',
+           'كوانتم عقار مصمم لمكتب واحد على جهاز واحد. وعندما تحتاج فروعاً ومحاسبة كاملة ومستخدمين أكثر وتقارير أكثر، فإن كوانتم بيلنج هو النظام المتكامل من الفريق نفسه الذي صنع هذا التطبيق.'],
+  qb_btn: ['Visit Quantum Billing', 'زيارة كوانتم بيلنج'],
+  qb_demo: ['Try the real estate demo', 'جرّب النسخة التجريبية للعقار'],
+  qb_1: ['Branches<small>Several offices in one system</small>', 'الفروع<small>عدة مكاتب في نظام واحد</small>'],
+  qb_2: ['Full accounting<small>Accounts, journals and financial statements</small>', 'محاسبة كاملة<small>الحسابات والقيود والقوائم المالية</small>'],
+  qb_3: ['More users<small>Each employee with their own login and rights</small>', 'مستخدمون أكثر<small>لكل موظف دخوله وصلاحياته</small>'],
+  qb_4: ['More reports<small>For managers, accountants and owners</small>', 'تقارير أكثر<small>للمديرين والمحاسبين والملاك</small>'],
+  foot2: ['Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.',
+          'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>.'],
 };
 const FEATURES = [
   ['#1565C0', 'Properties and units', 'Buildings, villas, shops and land with their units, deed details and owner. See at a glance what is rented and what is vacant.',
@@ -356,6 +399,7 @@ function setLang(l, remember) {
   lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
   document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
   const btn = document.getElementById('lang');
   btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
   document.title = ar ? 'كوانتم عقار: برنامج إدارة المكاتب العقارية بدون إنترنت' : 'Quantum Real Estate: offline real estate office app in Arabic and English';
