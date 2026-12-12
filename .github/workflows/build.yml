@@ -95,7 +95,7 @@ jobs:
         shell: bash
       - run: flutter pub get
       - name: App icon
-        run: dart run flutter_launcher_icons
+        run: dart run flutter_launcher_icons -f tool/icons_windows.yaml
       - run: flutter build windows --release --build-number=${{ github.run_number }}
       - name: Zip the Windows app
         shell: pwsh

@@ -14,7 +14,7 @@ something, copy its approach.
   Windows exe `quantum_aqar.exe`.
 - No platform folders in git. CI runs `flutter create --org com.quantumbilling
   --project-name quantum_aqar --platforms ...` and then `dart run
-  flutter_launcher_icons`. Only `android/app/build.gradle.kts` (signing) and the
+  flutter_launcher_icons` (Windows uses `-f tool/icons_windows.yaml`). Only `android/app/build.gradle.kts` (signing) and the
   Android `strings.xml` app names are kept.
 - Version is in `pubspec.yaml` (`1.0.0+1`). The release tag (`v1.0.1`) must match the
   pubspec version, because the Windows updater compares the two.
